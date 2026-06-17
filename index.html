@@ -1141,13 +1141,12 @@
 
   </main>
 
-  <div class="modal-overlay" id="successModal">
+  <div class="modal-overlay" id="successModal" onclick="closeSuccessModal(event)">
     <div class="modal-box">
       <div class="modal-icon">✅</div>
       <div class="modal-title">Evaluación enviada</div>
       <p style="font-size:14px;color:var(--gris);line-height:1.7;margin-top:.75rem">Gracias por su tiempo y criterio
-        experto.<br>Sus respuestas contribuirán a validar el instrumento HAIS-Q para el contexto académico
-        chileno.<br><br>Recibirá una copia en su correo institucional.</p>
+        experto. Sus respuestas contribuirán a validar el instrumento HAIS-Q para el contexto académico chileno.</p>
     </div>
   </div>
 
@@ -1379,6 +1378,13 @@
         btn.disabled = false;
         btn.style.opacity = '1';
         btn.innerHTML = btnTextoOriginal;
+      }
+    }
+
+    function closeSuccessModal(event) {
+      const modal = document.getElementById('successModal');
+      if (event.target === modal) {
+        modal.classList.remove('show');
       }
     }
 
